@@ -195,10 +195,10 @@
       <div class="num">${b.n}</div><h3>${b.t}</h3><div class="sub">${b.s}</div><p>${b.d}</p>
       <a class="btn sm" href="https://www.amazon.com/dp/${b.a}">Kindle · ${b.pr}</a></article>`).join("");
   const STORIES = [
-    { t: "The Keeper of the Unbroken Thread", c: "media/story1.jpg", a: "B0HJRKXMMF", d: "A locked house, an antique key, a book no one can read, and letters nobody else can see." },
-    { t: "The Careful Hand", c: "media/story2.jpg", a: "B0HJRL29WB", d: "An old woman with no name asks only to see the book. What she notices is worse than the letters." },
-    { t: "The Turning Key", c: "media/story3.jpg", a: "B0HJRMKMF9", d: "Elsbeth Marrow inherits her grandmother's door and a key for every room but the one she needs." },
-    { t: "The Hollow Hour", c: "media/story4.jpg", a: "B0HJRFHWN9", d: "Every clock in the village stops at the same hour. Wren Ashby inherits her aunt's cottage, and the silence." },
+    { t: "The Keeper of the Unbroken Thread", c: "media/story1.jpg", a: "B0HJRKXMMF", d: "An empty house, a study no one has touched in eleven years, and a book that teaches how to begin a working but never how to end one." },
+    { t: "The Careful Hand", c: "media/story2.jpg", a: "B0HJRL29WB", d: "A letter with no return address, in a hand Rowan already knows, about a page eleven that isn't in the book Rowan owns." },
+    { t: "The Turning Key", c: "media/story3.jpg", a: "B0HJRMKMF9", d: "A woman with no name knocks at an unlisted door, and a key that fits no lock turns out to be cut for a book." },
+    { t: "The Hollow Hour", c: "media/story4.jpg", a: "B0HJRFHWN9", d: "The man who wants nothing comes to collect the second book, and the clock on its cover keeps time at last." },
   ];
   $("#stories").innerHTML = STORIES.map((s, i) => `<article class="story"><img src="${s.c}" alt="${s.t} cover" loading="lazy"><div><div class="label">Story ${i + 1}</div><h3>${s.t}</h3><p>${s.d}</p><a class="btn sm ghost" href="https://www.amazon.com/dp/${s.a}">Kindle · $0.99</a></div></article>`).join("");
   // turn the books in the light under the pointer
