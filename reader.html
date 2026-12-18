@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free sample · The Fivefold Grimoire · Rowan Ashgrove</title>
+<meta name="description" content="Read a free sample of The Fivefold Grimoire by Rowan Ashgrove in your browser.">
+<meta name="theme-color" content="#0b0907">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root{--ink:#0b0907;--gold:#d4ae6a;--gold2:#f1d79c;--dim:#a99b82;--text:#e9dfcb;--line:rgba(212,174,106,.22)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--text);font:400 17px/1.5 "EB Garamond",Georgia,serif;overflow:hidden}
+body{display:flex;flex-direction:column;height:100svh}
+button{font:inherit}
+.top{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);background:rgba(11,9,7,.95);z-index:3}
+.top a.home{color:var(--gold2);text-decoration:none;font:600 13px/1 Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.ttl{flex:1;min-width:0;text-align:center;font:500 15px/1.2 Cinzel,serif;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{display:block;font:italic 13px "EB Garamond",serif;color:var(--dim);letter-spacing:0}
+.ib{background:none;border:1px solid var(--line);color:var(--gold2);border-radius:10px;min-width:40px;height:40px;padding:0 10px;cursor:pointer}
+.ib:hover{border-color:var(--gold)}
+.stage{position:relative;flex:1;display:flex;align-items:stretch;justify-content:center;padding:14px 8px;
+  background:radial-gradient(900px 500px at 50% 0,rgba(228,138,60,.12),transparent 60%)}
+.page{position:relative;width:min(760px,100%);border-radius:6px;overflow:hidden;
+  background:#efe3c8 url(media/parchment.jpg) center/cover;box-shadow:0 20px 60px rgba(0,0,0,.7),inset 0 0 70px rgba(120,80,30,.35)}
+#view{position:absolute;inset:18px 14px}
+.nav{position:absolute;top:0;bottom:0;width:18%;border:0;background:transparent;cursor:pointer;z-index:2;color:transparent}
+.nav.prev{left:0}.nav.next{right:0}
+.nav:focus-visible{outline:2px solid var(--gold)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:rgba(11,9,7,.6);border:1px solid var(--line);color:var(--gold2);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:20px}
+.arrow.l{left:max(8px,calc(50% - 440px))}.arrow.r{right:max(8px,calc(50% - 440px))}
+@media (max-width:860px){.arrow{display:none}}
+.foot{display:flex;align-items:center;gap:12px;padding:8px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+.foot .bar{flex:1;height:3px;background:rgba(212,174,106,.15);border-radius:2px;overflow:hidden}
+.foot .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b98c45,#f1d79c);transition:width .3s}
+.foot a{color:var(--gold2)}
+.toc{position:fixed;top:0;bottom:0;left:0;width:min(340px,88vw);background:#120e0a;border-right:1px solid var(--line);z-index:10;transform:translateX(-105%);transition:transform .3s;display:flex;flex-direction:column}
+.toc.open{transform:none}
+.toc h2{font:500 14px/1 Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0;padding:18px}
+.toc ol{list-style:none;margin:0;padding:0 8px 20px;overflow:auto}
+.toc a{display:block;padding:10px 12px;color:var(--text);text-decoration:none;border-radius:8px}
+.toc a:hover,.toc a:focus{background:rgba(212,174,106,.1);color:var(--gold2)}
+.toc .sub a{padding-left:28px;font-size:15px;color:var(--dim)}
+.toc .buybox{margin-top:auto;padding:16px 18px;border-top:1px solid var(--line);font-size:15px}
+.toc .buybox a{color:var(--gold2)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9;display:none}
+.scrim.on{display:block}
+.msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;color:#3a2a18;font-size:18px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;padding:20px;overflow:auto;position:absolute;inset:0;align-content:start}
+.pick a{color:#2a1e12;text-decoration:none;text-align:center;font:500 14px/1.2 Cinzel,serif}
+.pick img{width:100%;border-radius:3px;box-shadow:0 8px 20px rgba(0,0,0,.4);margin-bottom:8px}
+@media (max-width:560px){.top{gap:6px;padding:6px 8px}.top a.home span{display:none}.ib{min-width:36px;height:36px;padding:0 8px;font-size:15px}.ttl{font-size:13px}.ttl small{display:none}#view{inset:14px 10px}}
+.pick h1{grid-column:1/-1;font:500 22px/1.2 Cinzel,serif;color:#5a3a1a;margin:0 0 4px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="./#samples" aria-label="Back to the site">&larr;<span> Ashgrove</span></a>
+  <div class="ttl" id="ttl">Free sample<small>The Fivefold Grimoire</small></div>
+  <button class="ib" id="tocBtn" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+  <button class="ib" id="sizeDn" type="button" aria-label="Smaller text">A&minus;</button>
+  <button class="ib" id="sizeUp" type="button" aria-label="Larger text">A+</button>
+</header>
+<div class="stage">
+  <button class="arrow l" id="prevA" type="button" aria-label="Previous page">&lsaquo;</button>
+  <div class="page">
+    <div id="view" role="document" aria-label="Book page"></div>
+    <div class="msg" id="msg">Opening the book&hellip;</div>
+  </div>
+  <button class="arrow r" id="nextA" type="button" aria-label="Next page">&rsaquo;</button>
+</div>
+<footer class="foot">
+  <span id="where">&nbsp;</span>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <a id="buyLink" href="./#grimoire">Get the whole book</a>
+</footer>
+<aside class="toc" id="toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <ol id="tocList"></ol>
+  <div class="buybox">This is a free sample: the opening pages and first chapter. <a id="buyLink2" href="./#grimoire">Get the complete book on Kindle</a>.</div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/epub.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var BOOKS = {
+    "unbroken-thread": {t:"The Unbroken Thread", n:"Book I", a:"B0HJN9ZRC3", c:"media/cover1.jpg"},
+    "waking-vessel":   {t:"The Waking Vessel",   n:"Book II", a:"B0HNSJ6YXN", c:"media/cover2.jpg"},
+    "tended-flame":    {t:"The Tended Flame",    n:"Book III", a:"B0HJRLLLV7", c:"media/cover3.jpg"},
+    "wide-sky":        {t:"The Wide Sky",        n:"Book IV", a:"B0HJR21P43", c:"media/cover4.jpg"},
+    "whole-work":      {t:"The Whole Work",      n:"Book V", a:"B0HJSTZJ9J", c:"media/cover5.jpg"}
+  };
+  var $ = function(id){ return document.getElementById(id); };
+  var store = {
+    get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set:function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  };
+  var slug = new URLSearchParams(location.search).get("book");
+  var b = BOOKS[slug];
+  var msg = $("msg");
+
+  if (!b) {
+    msg.className = "pick";
+    msg.innerHTML = "<h1>Choose a free sample</h1>" + Object.keys(BOOKS).map(function(k){
+      return '<a href="reader.html?book='+k+'"><img src="'+BOOKS[k].c+'" alt="">'+BOOKS[k].t+'</a>'; }).join("");
+    $("tocBtn").disabled = true;
+    return;
+  }
+
+  document.title = "Free sample · " + b.t + " · Rowan Ashgrove";
+  $("ttl").innerHTML = b.t + "<small>" + b.n + " of The Fivefold Grimoire · free sample</small>";
+  var buy = "https://www.amazon.com/dp/" + b.a;
+  $("buyLink").href = buy; $("buyLink").textContent = "Whole book on Kindle";
+  $("buyLink2").href = buy;
+
+  if (typeof ePub === "undefined") { msg.textContent = "The reader could not load. Please refresh the page."; return; }
+
+  var book = ePub("samples/" + slug + "-sample.epub", { openAs: "epub" });
+  var rendition = book.renderTo("view", { width: "100%", height: "100%", flow: "paginated", spread: "none", manager: "default" });
+  var size = parseInt(store.get("ash-reader-size") || "100", 10);
+
+  rendition.themes.default({
+    "body": { "background": "transparent !important", "color": "#2a1e12 !important", "font-family": "'EB Garamond', Georgia, serif !important", "line-height": "1.6 !important", "padding": "0 6px !important" },
+    "h1, h2, h3, h4": { "color": "#5a2e12 !important", "font-family": "Cinzel, 'EB Garamond', Georgia, serif !important", "font-weight": "500 !important", "border-color": "rgba(90,46,18,.3) !important" },
+    "em": { "color": "#4a3320 !important" },
+    "a": { "color": "#7a1e12 !important" },
+    "p": { "text-align": "justify" },
+    "img": { "max-width": "100% !important", "max-height": "95vh !important" }
+  });
+  rendition.themes.fontSize(size + "%");
+  rendition.hooks.content.register(function(contents){
+    var l = contents.document.createElement("link");
+    l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap";
+    contents.document.head.appendChild(l);
+  });
+
+  var key = "ash-reader-pos-" + slug;
+  var saved = store.get(key);
+  rendition.display(saved || undefined).then(function(){ msg.style.display = "none"; })
+    .catch(function(){ rendition.display().then(function(){ msg.style.display = "none"; }); });
+
+  book.ready.then(function(){ return book.locations.generate(900); }).then(function(){ update(rendition.currentLocation()); });
+
+  function update(loc){
+    if (!loc || !loc.start) return;
+    var pct = book.locations && book.locations.length() ? book.locations.percentageFromCfi(loc.start.cfi) : null;
+    if (pct != null) { $("prog").style.width = Math.round(pct*100) + "%"; $("where").textContent = Math.round(pct*100) + "% of the sample"; }
+  }
+  rendition.on("relocated", function(loc){ store.set(key, loc.start.cfi); update(loc); });
+
+  book.loaded.navigation.then(function(nav){
+    var html = "";
+    nav.toc.forEach(function(it){
+      html += '<li><a href="#" data-href="'+it.href+'">'+it.label.trim()+'</a></li>';
+      (it.subitems||[]).forEach(function(s){ html += '<li class="sub"><a href="#" data-href="'+s.href+'">'+s.label.trim()+'</a></li>'; });
+    });
+    $("tocList").innerHTML = html;
+  });
+  $("tocList").addEventListener("click", function(e){
+    var a = e.target.closest("a"); if (!a) return; e.preventDefault();
+    rendition.display(a.getAttribute("data-href")); toggleToc(false);
+  });
+
+  function toggleToc(open){
+    $("toc").classList.toggle("open", open); $("scrim").classList.toggle("on", open);
+    $("tocBtn").setAttribute("aria-expanded", open);
+    if (open) { var f = $("tocList").querySelector("a"); if (f) f.focus(); }
+  }
+  $("tocBtn").onclick = function(){ toggleToc(!$("toc").classList.contains("open")); };
+  $("scrim").onclick = function(){ toggleToc(false); };
+
+  function prev(){ rendition.prev(); }
+  function next(){ rendition.next(); }
+  $("prevA").onclick = prev; $("nextA").onclick = next;
+  function keys(e){
+    if (e.key === "ArrowLeft" || e.key === "PageUp") prev();
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault && e.preventDefault(); next(); }
+    if (e.key === "Escape") toggleToc(false);
+  }
+  document.addEventListener("keydown", keys);
+  rendition.on("keydown", keys);
+
+  // tap the left or right edge of the page, or swipe
+  rendition.on("click", function(e){
+    var w = e.view.innerWidth, x = e.clientX;
+    if (x < w * 0.25) prev(); else if (x > w * 0.75) next();
+  });
+  var sx = null, sy = null;
+  rendition.on("touchstart", function(e){ sx = e.changedTouches[0].screenX; sy = e.changedTouches[0].screenY; });
+  rendition.on("touchend", function(e){
+    if (sx == null) return;
+    var dx = e.changedTouches[0].screenX - sx, dy = e.changedTouches[0].screenY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); }
+    sx = null;
+  });
+
+  function setSize(d){ size = Math.max(80, Math.min(160, size + d)); rendition.themes.fontSize(size + "%"); store.set("ash-reader-size", size); }
+  $("sizeUp").onclick = function(){ setSize(10); };
+  $("sizeDn").onclick = function(){ setSize(-10); };
+  var rt; addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ rendition.resize(); }, 200); });
+})();
+</script>
+</body>
+</html>
