@@ -77,6 +77,15 @@
     rs.forEach(function (r) { io.observe(r); });
   } else rs.forEach(function (r) { r.classList.add("in"); });
 
+  // sigil: tilts toward the pointer (or the phone's tilt), lightly
+  var sg = $("#sigil");
+  if (sg && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var svg = sg.querySelector("svg");
+    var tilt = function (x, y) { svg.style.setProperty("--ry", (x * 16).toFixed(1) + "deg"); svg.style.setProperty("--rx", (-y * 16).toFixed(1) + "deg"); };
+    addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") tilt(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5); }, { passive: true });
+    addEventListener("deviceorientation", function (e) { if (e.gamma != null) tilt(Math.max(-1, Math.min(1, e.gamma / 45)) / 2, Math.max(-1, Math.min(1, (e.beta - 45) / 45)) / 2); }, { passive: true });
+  }
+
   // embers: light, paused when off screen or reduced motion
   var cv = $("#embers");
   if (cv && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
