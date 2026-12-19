@@ -100,12 +100,23 @@
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { note.textContent = "That email doesn't look right. Check it and try again."; em.focus(); return; }
     var body = new URLSearchParams(); body.append(SIGNUP.field, v);
     fetch(SIGNUP.action, { method: "POST", mode: "no-cors", body: body }).then(function () {
-      su.classList.add("done"); note.textContent = "Thank you. The next letter from the Ashgrove will find you.";
+      su.classList.add("done"); gcEvent("letters-signup", "Letters signup"); note.textContent = "Thank you. The next letter from the Ashgrove will find you.";
     }).catch(function () { note.textContent = "Something went wrong. Please try again in a moment."; });
   });
 
   // links that leave the site open in a new tab
   document.querySelectorAll('a[href^="http"]').forEach(function (a) { if (a.hostname !== location.hostname) { a.target = "_blank"; a.rel = "noopener"; } });
+
+
+  // GoatCounter events: Kindle clicks, sample opens (no cookies, nothing personal)
+  var gcEvent = function (path, title) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title, event: true }); } catch (e) {} };
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a"); if (!a) return;
+    var m = a.href.match(/amazon\.com\/dp\/([A-Z0-9]+)/);
+    if (m) gcEvent("kindle-" + m[1], "Kindle click: " + m[1]);
+    var r = a.href.match(/reader\.html\?book=([a-z-]+)/);
+    if (r) gcEvent("sample-" + r[1], "Sample opened: " + r[1]);
+  });
 
   // menu
   var mb = $("#menuBtn"), nav = $("#nav");
