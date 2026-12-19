@@ -7,19 +7,19 @@
 
   // Kindle prices: the site price is never lower than Kindle.
   var BOOKS = [
-    { n: "Book I", slug: "unbroken-thread", t: "The Unbroken Thread", s: "On the Unity of All Things, the Flame Within, and the Working of Sacred Power", c: "media/cover1.jpg", a: "B0HJN9ZRC3", pr: "$4.99",
+    { n: "Book I", slug: "unbroken-thread", t: "The Unbroken Thread", s: "On the Unity of All Things, the Flame Within, and the Working of Sacred Power", c: "media/cover1.webp", a: "B0HJN9ZRC3", pr: "$4.99",
       d: "The philosophy every later practice leans on: the Seven Hermetic Principles, the indwelling creative spark, and grounding. Then full ritual libraries for warding, abundance and personal power, the 24 runes of the Elder Futhark, chaos magic and classical planetary timing.",
       x: "Inside: grounding and centering practice · 8 warding rituals · 6 abundance rites · 6 personal-power practices · full rune-casting method · sigil craft and servitor building · planetary timing and 5 celestial rituals · a 30-day practice plan." },
-    { n: "Book II", slug: "waking-vessel", t: "The Waking Vessel", s: "On Amulets, Anointing Oils, and Objects That Carry a Charge and Waken What Sleeps", c: "media/cover2.jpg", a: "B0HNSJ6YXN", pr: "$4.99",
+    { n: "Book II", slug: "waking-vessel", t: "The Waking Vessel", s: "On Amulets, Anointing Oils, and Objects That Carry a Charge and Waken What Sleeps", c: "media/cover2.webp", a: "B0HNSJ6YXN", pr: "$4.99",
       d: "A complete system for making, charging and retiring your own amulets, oils and instruments: the Threefold Vessel (Body, Charge, Tether), the Seven Offices, and the Law of the Limit: every charged object needs a stated end from the day it is made.",
       x: "Inside: 7 amulets with full construction steps · 7 oils with the Master Method · 7 instruments · the Five Faculties object set · 7 new bindrunes · correspondence tables and a 40-night practice plan. Assumes The Unbroken Thread." },
-    { n: "Book III", slug: "tended-flame", t: "The Tended Flame", s: "On Candle Craft, Dressing, and the Drawing of Power from a Light You Keep Yourself", c: "media/cover3.jpg", a: "B0HJRLLLV7", pr: "$4.99",
+    { n: "Book III", slug: "tended-flame", t: "The Tended Flame", s: "On Candle Craft, Dressing, and the Drawing of Power from a Light You Keep Yourself", c: "media/cover3.webp", a: "B0HJRLLLV7", pr: "$4.99",
       d: "The candle as its own subject: the Four Bodies of a candle, dressing in three directions, carving zones and burn-lines, and a fire-safety chapter the book calls not optional. Ten full workings, from the Anchor Light to the nine-night Nine-Band Pillar.",
       x: "Inside: candle dressing rite · 10 full candle workings · the Two-Column burn-reading method · timing and correspondence tables · 30 days of candle practice. Assumes Books I and II." },
-    { n: "Book IV", slug: "wide-sky", t: "The Wide Sky", s: "On Celestial Events, Places of Power, and Working at a Scale You Cannot Command", c: "media/cover4.jpg", a: "B0HJR21P43", pr: "$4.99",
+    { n: "Book IV", slug: "wide-sky", t: "The Wide Sky", s: "On Celestial Events, Places of Power, and Working at a Scale You Cannot Command", c: "media/cover4.webp", a: "B0HJR21P43", pr: "$4.99",
       d: "Built around the sky's own timetable: eclipses, meteor showers, oppositions, and the solstice sunrise on your own horizon. A dated calendar from late 2026 through 2028, solar and field safety, and how to find and keep a place of power, with southern skies in mind.",
       x: "Inside: three-scale event model · dated 2026 to 2028 celestial calendar · 10 full workings, from the Meteor Vigil to the Long Tether · solar and field safety cards · a place-of-power survey method · southern-sky seasonal wheel." },
-    { n: "Book V", slug: "whole-work", t: "The Whole Work", s: "The Complete System of the Four Books, and the Seven Great Workings Built From It", c: "media/cover5.jpg", a: "B0HJSTZJ9J", pr: "$5.99",
+    { n: "Book V", slug: "whole-work", t: "The Whole Work", s: "The Complete System of the Four Books, and the Seven Great Workings Built From It", c: "media/cover5.webp", a: "B0HJSTZJ9J", pr: "$5.99",
       d: "The capstone: the system reduced to five laws, the Seven-Part Anatomy to diagnose any ritual that isn't working, and seven great workings that run for months or years. It closes with a chapter on when to stop.",
       x: "Inside: the Five Laws · the Seven-Part Anatomy diagnostic · Six Multipliers and Four Counterfeits · 7 great workings · a master index of every working across all five books · the practitioner's own annual audit. Read after the first four." }
   ];
@@ -41,10 +41,10 @@
   if (shelf) shelf.innerHTML = BOOKS.map(function (b) {
     return '<article class="book rise">' +
       '<a class="cover" href="' + kindle(b.a) + '" aria-label="' + esc(b.t) + ' on Kindle"><img src="' + b.c + '" alt="' + esc(b.t) + ' cover" width="563" height="900" loading="lazy"></a>' +
-      '<div><div class="n">' + b.n + '</div><h3>' + esc(b.t) + '</h3><p class="s">' + esc(b.s) + '</p><p>' + esc(b.d) + '</p>' +
+      '<div><div class="n">' + b.n + '</div><h3><a class="tlink" href="books/' + b.slug + '.html">' + esc(b.t) + '</a></h3><p class="s">' + esc(b.s) + '</p><p>' + esc(b.d) + '</p>' +
       '<div class="price">' + b.pr + ' <small>Kindle eBook</small></div>' +
       '<div class="buy">' + soonBtn + '<a class="btn ghost" href="' + kindle(b.a) + '">Buy on Kindle</a><a class="btn ghost" href="reader.html?book=' + b.slug + '">Read a sample</a></div></div>' +
-      '<details><summary>What is inside</summary><p>' + esc(b.x) + '</p></details></article>';
+      '<details><summary>What is inside</summary><p>' + esc(b.x) + ' <a href="books/' + b.slug + '.html">More about this book</a></p></details></article>';
   }).join("");
 
   var sl = $("#sampleList");
@@ -62,6 +62,50 @@
 
   var nl = $("#nextList");
   if (nl) nl.innerHTML = NEXT.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+
+
+  // the twenty-four runes (meanings from Book I, Part Five: The Runic Path)
+  var RUNES = [["ᚠ","Fehu","Wealth, cattle, abundance, mobile resources"],["ᚢ","Uruz","Wild strength, vitality, untamed will"],["ᚦ","Thurisaz","Conflict, defense, a directed force to be respected"],["ᚨ","Ansuz","Divine breath, communication, inspired wisdom"],["ᚱ","Raidho","Journey, rightful movement, progress"],["ᚲ","Kenaz","Torch-fire, knowledge, controlled illumination"],["ᚷ","Gebo","Gift, exchange, balanced reciprocity"],["ᚹ","Wunjo","Joy, harmony, fellowship, ease after struggle"],["ᚺ","Hagalaz","Hail, disruptive catalyst, necessary upheaval"],["ᚾ","Nauthiz","Need, constraint, the friction that forges resolve"],["ᛁ","Isa","Ice, stillness, a pause that must be respected"],["ᛃ","Jera","Harvest, the fruit of patient, cyclical effort"],["ᛇ","Eihwaz","The yew tree, endurance, transformation through difficulty"],["ᛈ","Perthro","The unknown, fate, chance, hidden mechanisms"],["ᛉ","Algiz","Protection, the guardian, instinctive defense"],["ᛊ","Sowilo","The sun, success, guidance, victory after effort"],["ᛏ","Tiwaz","Justice, honorable sacrifice, disciplined leadership"],["ᛒ","Berkano","The birch, new growth, nurturing beginnings"],["ᛖ","Ehwaz","The horse, partnership, trust, steady progress"],["ᛗ","Mannaz","Humanity, self and community, honest self-assessment"],["ᛚ","Laguz","Water, intuition, the flow of the unconscious"],["ᛜ","Ingwaz","Fertility, potential gathering before release"],["ᛟ","Othala","Ancestral land, inheritance, deep-rooted legacy"],["ᛞ","Dagaz","Daybreak, breakthrough, sudden clarity"]];
+  var wheel = $("#runeWheel");
+  if (wheel) {
+    RUNES.forEach(function (r, i) {
+      var a = (i / RUNES.length) * 2 * Math.PI - Math.PI / 2;
+      var bt = document.createElement("button");
+      bt.type = "button"; bt.className = "rune"; bt.textContent = r[0];
+      bt.setAttribute("aria-label", r[1] + ": " + r[2]);
+      bt.style.left = (50 + 43 * Math.cos(a)) + "%"; bt.style.top = (50 + 43 * Math.sin(a)) + "%";
+      bt.addEventListener("click", function () { pick(i); });
+      wheel.appendChild(bt);
+    });
+    var cur = 0;
+    var pick = function (i) {
+      cur = i; var r = RUNES[i];
+      wheel.querySelectorAll(".rune").forEach(function (b, k) { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", k === i); });
+      var g = $("#runeGlyph"); g.classList.remove("lit"); void g.offsetWidth; g.classList.add("lit");
+      g.textContent = r[0]; $("#runeName").textContent = r[1]; $("#runeMean").textContent = r[2];
+    };
+    pick(0);
+    wheel.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); pick((cur + 1) % 24); wheel.querySelectorAll(".rune")[cur].focus(); }
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); pick((cur + 23) % 24); wheel.querySelectorAll(".rune")[cur].focus(); }
+    });
+  }
+
+  // letters: the email goes to Rowan's Google Form (the same list the old site used)
+  var SIGNUP = { action: "https://docs.google.com/forms/d/e/1FAIpQLSd_1ODE-FIfMC1K2MM_JD1D4B8q18KRP0xduUwVY5o1mtmgNQ/formResponse", field: "entry.360860348" };
+  var su = $("#signup");
+  if (su) su.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var em = $("#suEmail"), note = $("#suNote"), v = em.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { note.textContent = "That email doesn't look right. Check it and try again."; em.focus(); return; }
+    var body = new URLSearchParams(); body.append(SIGNUP.field, v);
+    fetch(SIGNUP.action, { method: "POST", mode: "no-cors", body: body }).then(function () {
+      su.classList.add("done"); note.textContent = "Thank you. The next letter from the Ashgrove will find you.";
+    }).catch(function () { note.textContent = "Something went wrong. Please try again in a moment."; });
+  });
+
+  // links that leave the site open in a new tab
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) { if (a.hostname !== location.hostname) { a.target = "_blank"; a.rel = "noopener"; } });
 
   // menu
   var mb = $("#menuBtn"), nav = $("#nav");

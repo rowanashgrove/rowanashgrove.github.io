@@ -12,19 +12,23 @@
 <meta property="og:url" content="https://rowanashgrove.github.io/">
 <meta property="og:title" content="The Fivefold Grimoire · Rowan Ashgrove">
 <meta property="og:description" content="Five books of practice, and the stories of how the grimoire came to be. Read a free sample in your browser.">
-<meta property="og:image" content="https://rowanashgrove.github.io/media/cover0.jpg">
+<meta property="og:image" content="https://rowanashgrove.github.io/media/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+Runic&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="preload" href="fonts/cinzel-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="preload" as="image" href="media/flame.jpg">
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Person","name":"Rowan Ashgrove","url":"https://rowanashgrove.github.io/","sameAs":["https://www.facebook.com/profile.php?id=61593973516886","https://www.tiktok.com/@rowanashgrove"]},
+
+ {"@type":"Book","name":"The Fivefold Grimoire: Complete Edition","author":{"@type":"Person","name":"Rowan Ashgrove"},"bookFormat":"https://schema.org/EBook","url":"https://rowanashgrove.github.io/books/complete-edition.html","image":"https://rowanashgrove.github.io/media/cover0.jpg","sameAs":"https://www.amazon.com/dp/B0HSM8H6PT"},
  {"@type":"BookSeries","name":"The Fivefold Grimoire","author":{"@type":"Person","name":"Rowan Ashgrove"},"url":"https://rowanashgrove.github.io/#grimoire"},
  {"@type":"BookSeries","name":"Ashgrove's Origins","author":{"@type":"Person","name":"Rowan Ashgrove"},"url":"https://rowanashgrove.github.io/#origins"}
 ]}
@@ -43,8 +47,9 @@
       <a href="#grimoire">The Grimoire</a>
       <a href="#origins">The Origins</a>
       <a href="#samples">Free samples</a>
-      <a href="#game">The game</a>
-      <a href="#follow">Follow</a>
+      <a href="#runes">The runes</a>
+      <a href="#about">Rowan</a>
+      <a href="news.html">News</a>
     </nav>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -100,6 +105,7 @@
       <a class="btn" href="#samples">Read a free sample</a>
       <a class="btn ghost" href="#grimoire">See the five books</a>
     </div>
+    <p class="hero-note">Chapter One of every book is free to read here. No app, no sign-up.</p>
   </div>
   <a class="scroll-cue" href="#grimoire" aria-label="Scroll to the books"><i></i></a>
 </section>
@@ -114,16 +120,17 @@
     </div>
 
     <article class="complete rise" id="complete">
-      <a class="cover big" href="https://www.amazon.com/dp/B0HSM8H6PT"><img src="media/cover0.jpg" alt="The Fivefold Grimoire, complete edition cover" width="562" height="900" loading="lazy"></a>
+      <a class="cover big" href="https://www.amazon.com/dp/B0HSM8H6PT"><img src="media/cover0.webp" alt="The Fivefold Grimoire, complete edition cover" width="562" height="900" loading="lazy"></a>
       <div>
         <p class="label">All five in one volume</p>
-        <h3>The Fivefold Grimoire <span>Complete Edition</span></h3>
+        <h3><a class="tlink" href="books/complete-edition.html">The Fivefold Grimoire <span>Complete Edition</span></a></h3>
         <p class="sub">Five Books of Practice, Collected Here as One</p>
         <p>All five books, unaltered and in reading order: the full system from first principles to the seven great workings. Each book is reproduced in full, beginning on its own title page. Over 60 rituals and workings, with correspondence tables, safety cards, glossaries and a master index of every working in the series.</p>
         <div class="price">$9.99 <small>Kindle eBook · the five books separately total $25.95</small></div>
         <div class="buy">
           <button class="btn" type="button" disabled aria-disabled="true">Buy on this site <em>Coming soon</em></button>
           <a class="btn ghost" href="https://www.amazon.com/dp/B0HSM8H6PT">Buy on Kindle</a>
+          <a class="btn ghost" href="books/complete-edition.html">More about it</a>
         </div>
       </div>
     </article>
@@ -181,6 +188,64 @@
   </div>
 </section>
 
+
+<!-- the runes: interactive -->
+<section id="runes" class="runes-sec" aria-labelledby="rTitle">
+  <div class="wrap">
+    <div class="head rise">
+      <p class="label">From Book I · The Runic Path</p>
+      <h2 id="rTitle">The twenty-four runes</h2>
+      <p class="lede">The Elder Futhark, the oldest runic alphabet, in the order the book gives it. Each rune is a sound and a meaning at once. Tap a rune to read it.</p>
+    </div>
+    <div class="rune-wheel rise" id="runeWheel">
+      <div class="rune-core" aria-live="polite">
+        <span class="rune-glyph" id="runeGlyph">ᚠ</span>
+        <b id="runeName">Fehu</b>
+        <span id="runeMean">Wealth, cattle, abundance, mobile resources</span>
+      </div>
+    </div>
+    <p class="fine rise" style="text-align:center;margin-top:18px">Meanings from <a href="books/unbroken-thread.html"><i>The Unbroken Thread</i></a>, Part Five: The Runic Path, which also teaches casting, bindrunes, rune meditation and galdr. <a href="reader.html?book=unbroken-thread">Read its first chapter free</a>.</p>
+  </div>
+</section>
+
+<!-- letters: email signup -->
+<section id="letters" class="letters-sec" aria-labelledby="lTitle">
+  <div class="wrap">
+    <div class="letters rise">
+      <div class="letters-tx">
+        <p class="label">Letters from the Ashgrove</p>
+        <h2 id="lTitle">Be told when the next book opens</h2>
+        <p>A short letter when a new book, a new Origins story or a new free sample arrives, and when the stories come to this site. Once or twice a month at most. Leave whenever you like.</p>
+      </div>
+      <form class="signup" id="signup" novalidate>
+        <label for="suEmail">Your email</label>
+        <div class="row">
+          <input id="suEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          <button class="btn" type="submit">Send me the letters</button>
+        </div>
+        <p class="fine" id="suNote">Used only for these letters, never shared.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- about Rowan -->
+<section id="about" class="about-sec" aria-labelledby="aTitle">
+  <div class="wrap">
+    <div class="about rise">
+      <div class="portrait"><img src="media/rowan.jpg" alt="Rowan Ashgrove, hooded and wearing a black and gold mask" width="640" height="640" loading="lazy"></div>
+      <div>
+        <p class="label">Behind the mask</p>
+        <h2 id="aTitle">Rowan Ashgrove</h2>
+        <p>Rowan Ashgrove writes The Fivefold Grimoire: a five-book system of real, documented esoteric practice, from Hermetic philosophy and rune craft to chaos magic, candle craft and classical astrology. It is built for readers who want substance over vague &ldquo;ancient wisdom&rdquo;.</p>
+        <p>Sources are named, not gestured at. Every ritual states its purpose, timing and tools, and every tool can be swapped for what you have. Rowan writes from South Africa, with southern skies in mind.</p>
+        <p>The name is a pen name, and the mask stays on. The stories of how the grimoire came to be are in <a href="#origins">Ashgrove's Origins</a>.</p>
+        <div class="buy"><a class="btn ghost sm" href="https://www.tiktok.com/@rowanashgrove">TikTok</a><a class="btn ghost sm" href="https://www.facebook.com/profile.php?id=61593973516886">Facebook</a><a class="btn ghost sm" href="https://www.amazon.com/s?k=Rowan+Ashgrove&amp;i=digital-text">Amazon</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- the game: coming soon -->
 <section id="game" class="game-sec" aria-labelledby="gameTitle">
   <div class="wrap">
@@ -214,8 +279,8 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Rowan Ashgrove</span>
-    <nav aria-label="Footer"><a href="#grimoire">The Grimoire</a><a href="#origins">The Origins</a><a href="#samples">Free samples</a><a href="news.html">News</a><a href="presskit.html">Press kit</a><a href="credits.html">Credits</a><a href="#top">Back to the top</a></nav>
+    <span>© 2026 Rowan Ashgrove · <a href="#letters">Get the letters</a></span>
+    <nav aria-label="Footer"><a href="#grimoire">The Grimoire</a><a href="#origins">The Origins</a><a href="#samples">Free samples</a><a href="#letters">Letters</a><a href="#about">About Rowan</a><a href="news.html">News</a><a href="presskit.html">Press kit</a><a href="credits.html">Credits</a><a href="#top">Back to the top</a></nav>
   </div>
 </footer>
 <script src="site.js" defer></script>

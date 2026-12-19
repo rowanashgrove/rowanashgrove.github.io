@@ -8,9 +8,7 @@
 <meta name="theme-color" content="#0b0907">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--ink:#0b0907;--gold:#d4ae6a;--gold2:#f1d79c;--dim:#a99b82;--text:#e9dfcb;--line:rgba(212,174,106,.22)}
 *{box-sizing:border-box}
@@ -62,8 +60,8 @@ button{font:inherit}
   <a class="home" href="./#samples" aria-label="Back to the site">&larr;<span> Ashgrove</span></a>
   <div class="ttl" id="ttl">Free sample<small>The Fivefold Grimoire</small></div>
   <button class="ib" id="tocBtn" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
-  <button class="ib" id="sizeDn" type="button" aria-label="Smaller text">A&minus;</button>
-  <button class="ib" id="sizeUp" type="button" aria-label="Larger text">A+</button>
+  <button class="ib" id="sizeDn" type="button" aria-label="A− smaller text">A&minus;</button>
+  <button class="ib" id="sizeUp" type="button" aria-label="A+ larger text">A+</button>
 </header>
 <div class="stage">
   <button class="arrow l" id="prevA" type="button" aria-label="Previous page">&lsaquo;</button>
@@ -136,8 +134,9 @@ button{font:inherit}
   });
   rendition.themes.fontSize(size + "%");
   rendition.hooks.content.register(function(contents){
+    try { var fr = document.querySelector("#view iframe"); if (fr) fr.title = b.t + " sample, page"; } catch (e) {}
     var l = contents.document.createElement("link");
-    l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap";
+    l.rel = "stylesheet"; l.href = new URL("fonts/fonts.css", location.href).href;
     contents.document.head.appendChild(l);
   });
 
