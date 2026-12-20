@@ -31,9 +31,12 @@
     { t: "The Turning Key", c: "media/books/turning-key.jpg", a: "B0HJRMKMF9", d: "A woman with no name knocks at an unlisted door, and a key that fits no lock turns out to be cut for a book." },
     { t: "The Hollow Hour", c: "media/books/hollow-hour.jpg", a: "B0HJRFHWN9", d: "The man who wants nothing comes to collect the second book, and the clock on its cover keeps time at last." },
     { t: "The Borrowed Ink", c: "media/books/borrowed-ink.jpg", a: "B0HW771WZH", d: "The second book has opened, and every page is blank. Rowan begins to write in it, and by morning the careless lines are gone and the careful ones have turned the brown of old blood." },
-    { t: "The Offer", c: "media/books/offer.jpg", a: "B0HW6Z67H2", d: "Lucan Sorrell writes on engraved paper, names no price, and asks to meet. He wants the original manuscript, and the second book too, though no one alive should know it exists." }
+    { t: "The Offer", c: "media/books/offer.jpg", a: "B0HW6Z67H2", d: "Lucan Sorrell writes on engraved paper, names no price, and asks to meet. He wants the original manuscript, and the second book too, though no one alive should know it exists." },
+    // a: "" = published on KDP, still in review; add the ASIN once KDP shows it
+    { t: "The Second Key", c: "media/books/second-key.jpg", a: "", d: "In a chandler's shop two hours north, a key has hung behind the counter for a hundred years. Dealers have come, and a collector has photographed it. None of them could say what it was for. Rowan can." },
+    { t: "The Shelf Behind the Shelves", c: "media/books/shelf-behind-the-shelves.jpg", a: "", d: "Turned on its side and held to the candle, the strange section of the first book is a plan of the study, with one word written across the fifth bay: Behind." }
   ];
-  var NEXT = ["The Second Key", "The Shelf Behind the Shelves", "The Last Burn", "The Standing Hour", "The Third Hand", "The Name in the Margin", "The Return", "The Next Keeper"];
+  var NEXT = ["The Last Burn", "The Standing Hour", "The Third Hand", "The Name in the Margin", "The Return", "The Next Keeper"];
 
   var soonBtn = '<button class="btn" type="button" disabled aria-disabled="true">Buy on this site <em>Coming soon</em></button>';
 
@@ -54,7 +57,11 @@
 
   var st = $("#stories");
   if (st) st.innerHTML = STORIES.map(function (s, i) {
-    return '<article class="story rise"><a class="cover" href="' + kindle(s.a) + '" aria-label="' + esc(s.t) + ' on Kindle"><img src="' + s.c + '" alt="' + esc(s.t) + ' cover" width="480" height="768" loading="lazy"></a>' +
+    var img = '<img src="' + s.c + '" alt="' + esc(s.t) + ' cover" width="480" height="768" loading="lazy">';
+    if (!s.a) return '<article class="story rise"><span class="cover">' + img + '</span>' +
+      '<div><div class="label">Story ' + (i + 1) + ' · new</div><h3>' + esc(s.t) + '</h3><p>' + esc(s.d) + '</p>' +
+      '<p class="meta">Out on Kindle in a few days · $0.99</p></div></article>';
+    return '<article class="story rise"><a class="cover" href="' + kindle(s.a) + '" aria-label="' + esc(s.t) + ' on Kindle">' + img + '</a>' +
       '<div><div class="label">Story ' + (i + 1) + '</div><h3>' + esc(s.t) + '</h3><p>' + esc(s.d) + '</p>' +
       '<p class="meta">$0.99 on Kindle · on this site after 14 March 2027</p>' +
       '<div class="buy"><a class="btn sm" href="' + kindle(s.a) + '">Buy on Kindle</a></div></div></article>';
