@@ -32,10 +32,12 @@
     { t: "The Hollow Hour", c: "media/books/hollow-hour.jpg", a: "B0HJRFHWN9", d: "The man who wants nothing comes to collect the second book, and the clock on its cover keeps time at last." },
     { t: "The Borrowed Ink", c: "media/books/borrowed-ink.jpg", a: "B0HW771WZH", d: "The second book has opened, and every page is blank. Rowan begins to write in it, and by morning the careless lines are gone and the careful ones have turned the brown of old blood." },
     { t: "The Offer", c: "media/books/offer.jpg", a: "B0HW6Z67H2", d: "Lucan Sorrell writes on engraved paper, names no price, and asks to meet. He wants the original manuscript, and the second book too, though no one alive should know it exists." },
-    { t: "The Second Key", u: "20 March 2027", c: "media/books/second-key.jpg", a: "B0HWZMW3NR", d: "In a chandler's shop two hours north, a key has hung behind the counter for a hundred years. Dealers have come, and a collector has photographed it. None of them could say what it was for. Rowan can." },
-    { t: "The Shelf Behind the Shelves", u: "20 March 2027", c: "media/books/shelf-behind-the-shelves.jpg", a: "B0HWZSHH97", d: "Turned on its side and held to the candle, the strange section of the first book is a plan of the study, with one word written across the fifth bay: Behind." }
+    { t: "The Second Key", u: "19 March 2027", c: "media/books/second-key.jpg", a: "B0HWZMW3NR", d: "In a chandler's shop two hours north, a key has hung behind the counter for a hundred years. Dealers have come, and a collector has photographed it. None of them could say what it was for. Rowan can." },
+    { t: "The Shelf Behind the Shelves", u: "19 March 2027", c: "media/books/shelf-behind-the-shelves.jpg", a: "B0HWZSHH97", d: "Turned on its side and held to the candle, the strange section of the first book is a plan of the study, with one word written across the fifth bay: Behind." },
+    { t: "The Last Burn", u: "27 March 2027", c: "media/books/last-burn.jpg", a: "", d: "Rowan Ashgrove lights one plain candle to test a working, and nine days later it has not burned a fingernail shorter. The first book taught how to begin a working safely; it never said how to end one." },
+    { t: "The Standing Hour", u: "27 March 2027", c: "media/books/standing-hour.jpg", a: "", d: "On the night of the equinox Rowan climbs a nameless hill to begin the fourth book among the stones, and finds the man who wants nothing already waiting." }
   ];
-  var NEXT = ["The Last Burn", "The Standing Hour", "The Third Hand", "The Name in the Margin", "The Return", "The Next Keeper"];
+  var NEXT = ["The Third Hand", "The Name in the Margin", "The Return", "The Next Keeper"];
 
   var soonBtn = '<button class="btn" type="button" disabled aria-disabled="true">Buy on this site <em>Coming soon</em></button>';
 
